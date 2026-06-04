@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>精神疾病現場處置與評估 - 互動學習小卡</title>
+  
+  <!-- 載入 Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       設計系統與變數 (Design System)
+       ========================================== */
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #090d16 100%);
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --card-back-bg: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-color: #6366f1; /* Indigo */
+      --accent-glow: rgba(99, 102, 241, 0.4);
+      --success-color: #10b981; /* Emerald */
+      --warning-color: #f59e0b; /* Amber */
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      --font-display: 'Outfit', 'Noto Sans TC', sans-serif;
+      --font-body: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+
+    /* ==========================================
+       基礎設定 (Base Styles)
+       ========================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none; /* 簡報模式下防選取文字 */
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+
+    /* 捲軸美化 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.3);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.6);
+    }
+
+    /* ==========================================
+       頂部導航與狀態 (Header & Stats)
+       ========================================== */
+    header {
+      width: 100%;
+      max-width: 1000px;
+      text-align: center;
+      margin-bottom: 20px;
+      z-index: 10;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(to right, #a5b4fc, #e0e7ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================
+       主版面配置 (Main Layout)
+       ========================================== */
+    .container {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      z-index: 5;
+    }
+
+    /* 控制面板 - Glassmorphism */
+    .control-panel {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-color);
+      color: white;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    .utility-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .action-btn.active {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--accent-color);
+      color: #a5b4fc;
+    }
+
+    /* ==========================================
+       卡片容器與 3D 動畫 (Card Container)
+       ========================================== */
+    .card-area {
+      width: 100%;
+      height: 380px;
+      perspective: 1200px;
+      margin: 10px 0;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 24px;
+      border: 1px solid var(--glass-border);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--glass-shadow);
+      transition: border-color 0.3s ease;
+    }
+
+    /* 卡片正面 */
+    .card-front {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+    }
+
+    .card-area:hover .card:not(.flipped) .card-front {
+      border-color: rgba(99, 102, 241, 0.4);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4), 0 0 20px rgba(99, 102, 241, 0.1);
+    }
+
+    /* 卡片背面 */
+    .card-back {
+      background: var(--card-back-bg);
+      backdrop-filter: blur(20px);
+      transform: rotateY(180deg);
+      border-color: rgba(99, 102, 241, 0.2);
+    }
+
+    /* 卡片內容排版 */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .card-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-primary {
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    .badge-secondary {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-tertiary {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .card-index {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .card-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .card-keyword {
+      font-size: 0.9rem;
+      color: var(--accent-color);
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .card-text {
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.5;
+      word-break: break-all;
+      max-width: 90%;
+    }
+
+    .card-text.answer {
+      color: #e2e8f0;
+      background: linear-gradient(120deg, #38bdf8 0%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      gap: 6px;
+    }
+
+    .card-footer svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    /* ==========================================
+       互動反饋與標記 (Feedback Controls)
+       ========================================== */
+    .feedback-controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card.flipped + .feedback-controls,
+    .card.flipped ~ .feedback-controls {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .feedback-btn {
+      border: 1px solid var(--glass-border);
+      padding: 8px 18px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      color: var(--text-primary);
+    }
+
+    .feedback-btn.easy {
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .feedback-btn.easy:hover {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: var(--success-color);
+    }
+    .feedback-btn.easy.marked {
+      background: var(--success-color);
+      color: white;
+      border-color: var(--success-color);
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+    }
+
+    .feedback-btn.hard {
+      background: rgba(245, 158, 11, 0.1);
+    }
+    .feedback-btn.hard:hover {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: var(--warning-color);
+    }
+    .feedback-btn.hard.marked {
+      background: var(--warning-color);
+      color: white;
+      border-color: var(--warning-color);
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+    }
+
+    /* ==========================================
+       底欄切換按鈕 (Navigation Bar)
+       ========================================== */
+    .nav-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .nav-btn {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    .nav-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .nav-center-action {
+      background: linear-gradient(135deg, var(--accent-color) 0%, #4f46e5 100%);
+      color: white;
+      padding: 10px 24px;
+      border-radius: 99px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 15px var(--accent-glow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-center-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+    }
+
+    .nav-center-action:active {
+      transform: translateY(0);
+    }
+
+    /* ==========================================
+       進度條與鍵盤指示 (Progress & Keyboard Tips)
+       ========================================== */
+    .progress-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to right, #818cf8, #34d399);
+      border-radius: 99px;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .learned-count-chip {
+      color: var(--success-color);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 鍵盤提示 */
+    .keyboard-tips {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      margin-top: 5px;
+    }
+
+    .key-badge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom-width: 3px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      color: var(--text-primary);
+      margin-right: 4px;
+    }
+
+    /* ==========================================
+       一覽清單模式 (Review Mode Overlay)
+       ========================================== */
+    .review-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(20px);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .review-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .review-content {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .review-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .search-box {
+      width: 100%;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 12px 16px 12px 42px;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      fill: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .close-overlay-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .close-overlay-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+      color: #ef4444;
+    }
+
+    .grid-container {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+
+    .grid-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .grid-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .grid-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(99, 102, 241, 0.3);
+      transform: translateX(4px);
+    }
+
+    .grid-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-grow: 1;
+    }
+
+    .grid-item-q {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .grid-item-a {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .grid-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .grid-item-state {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .grid-item-state.learned {
+      background-color: var(--success-color);
+      box-shadow: 0 0 8px var(--success-color);
+    }
+    .grid-item-state.review {
+      background-color: var(--warning-color);
+      box-shadow: 0 0 8px var(--warning-color);
+    }
+
+    /* RWD 自適應縮小調整 */
+    @media (max-width: 600px) {
+      .card-area {
+        height: 320px;
+      }
+      .card-text {
+        font-size: 1.25rem;
+      }
+      .control-panel {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .filter-tabs {
+        justify-content: flex-start;
+      }
+      .utility-actions {
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部標題列 -->
+  <header>
+    <h1>精神疾病現場處置與評估</h1>
+    <div class="subtitle">互動式教學學習小卡 (適合 PPT 嵌入與投影演示)</div>
+  </header>
+
+  <!-- 主容器 -->
+  <div class="container">
+    
+    <!-- 篩選與工具面板 -->
+    <div class="control-panel">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab-btn active" onclick="setFilter('all')">全部 (50)</button>
+        <button class="tab-btn" onclick="setFilter('初評')">初評 CABD (23)</button>
+        <button class="tab-btn" onclick="setFilter('次評')">次評 居安思危/診戈待旦 (15)</button>
+        <button class="tab-btn" onclick="setFilter('暴力前兆')">暴力前兆 眼耳鼻舌身意 (12)</button>
+      </div>
+
+      <div class="utility-actions">
+        <button class="action-btn" id="shuffleBtn" onclick="toggleShuffle()" title="隨機打亂卡片順序">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+          隨機亂序
+        </button>
+        <button class="action-btn" onclick="openReviewList()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          卡片一覽
+        </button>
+      </div>
+    </div>
+
+    <!-- 卡片顯示區 -->
+    <div class="card-area">
+      <div class="card" id="flashcard" onclick="flipCard()">
+        <!-- 卡片正面 -->
+        <div class="card-face card-front">
+          <div class="card-header">
+            <span class="card-badge badge-primary" id="cardCategory">評估分類</span>
+            <span class="card-index" id="cardIndex">1 / 50</span>
+          </div>
+          <div class="card-content">
+            <div class="card-keyword" id="cardKeyword">問答關鍵字</div>
+            <div class="card-text" id="cardQuestion">載入問題中...</div>
+          </div>
+          <div class="card-footer">
+            <svg viewBox="0 0 24 24"><path d="M19 8l-4 4h3c0 3.31-2.69 6-6 6-1.01 0-1.97-.25-2.8-.7l-1.46 1.46C8.97 19.54 10.43 20 12 20c4.42 0 8-3.58 8-8h3l-4-4zM6 12c0-3.31 2.69-6 6-6 1.01 0 1.97.25 2.8.7l1.46-1.46C15.03 4.46 13.57 4 12 4c-4.42 0-8 3.58-8 8H1l4 4 4-4H6z"/></svg>
+            點擊卡片或按 [空白鍵] 翻轉
+          </div>
+        </div>
+
+        <!-- 卡片背面 -->
+        <div class="card-face card-back">
+          <div class="card-header">
+            <span class="card-badge badge-secondary">解答答案</span>
+            <span class="card-index" id="cardIndexBack">1 / 50</span>
+          </div>
+          <div class="card-content">
+            <div class="card-keyword" id="cardKeywordBack">評估解答</div>
+            <div class="card-text answer" id="cardAnswer">載入回答中...</div>
+          </div>
+          <div class="card-footer">
+            <svg viewBox="0 0 24 24"><path d="M19 8l-4 4h3c0 3.31-2.69 6-6 6-1.01 0-1.97-.25-2.8-.7l-1.46 1.46C8.97 19.54 10.43 20 12 20c4.42 0 8-3.58 8-8h3l-4-4zM6 12c0-3.31 2.69-6 6-6 1.01 0 1.97.25 2.8.7l1.46-1.46C15.03 4.46 13.57 4 12 4c-4.42 0-8 3.58-8 8H1l4 4 4-4H6z"/></svg>
+            再次點擊可翻回正面
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 卡片自評狀態標記 -->
+    <div class="feedback-controls">
+      <button class="feedback-btn easy" id="btnLearned" onclick="markCardState('learned', event)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        我已記住
+      </button>
+      <button class="feedback-btn hard" id="btnReview" onclick="markCardState('review', event)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        需要再複習
+      </button>
+    </div>
+
+    <!-- 底部導航 -->
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="prevCard()" title="上一張卡片">
+        <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      </button>
+      <button class="nav-center-action" onclick="flipCard()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+        翻轉卡片
+      </button>
+      <button class="nav-btn" onclick="nextCard()" title="下一張卡片">
+        <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      </button>
+    </div>
+
+    <!-- 進度條與狀態統計 -->
+    <div class="progress-container">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+      <div class="progress-text">
+        <span id="progressText">進度：0 / 0</span>
+        <div style="display: flex; gap: 12px;">
+          <span class="learned-count-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            已掌握: <span id="learnedCount">0</span>
+          </span>
+          <span style="cursor: pointer; text-decoration: underline;" onclick="resetAllProgress()">重設進度</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 鍵盤操作提示 -->
+    <div class="keyboard-tips">
+      <span><span class="key-badge">←</span>上一張</span>
+      <span><span class="key-badge">→</span>下一張</span>
+      <span><span class="key-badge">Space</span>翻轉卡片</span>
+      <span><span class="key-badge">Enter</span>標記已掌握</span>
+    </div>
+
+  </div>
+
+  <!-- 一覽清單彈窗 -->
+  <div class="review-overlay" id="reviewOverlay">
+    <div class="review-content">
+      <div class="review-header">
+        <h2>卡片清單與檢索</h2>
+        <button class="close-overlay-btn" onclick="closeReviewList()" title="關閉彈窗">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="搜尋問題、解答或關鍵字..." oninput="handleSearch()">
+      </div>
+
+      <div class="grid-container">
+        <div class="grid-list" id="gridList">
+          <!-- 搜尋結果動態渲染 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================
+       完整 50 題的資料陣列 (Embedded Flashcards Data)
+       ========================================== */
+    const flashcardsData = [
+      {"id": 1, "category": "初評", "keyword": "核心口訣", "question": "精神疾病現場初評的口訣為何？", "answer": "叫叫CABD"},
+      {"id": 2, "category": "次評", "keyword": "待 (對待方式)", "question": "次評口訣「待」的觀察重點？", "answer": "了解患者近日對待他人（如鄰里）的方式是否令人害怕。"},
+      {"id": 3, "category": "初評", "keyword": "C (Cognition) 認知", "question": "初評 C (Cognition) 的評估重點？", "answer": "評估患者是否有脫離現實的思考或語無倫次。"},
+      {"id": 4, "category": "暴力前兆", "keyword": "眼 (視覺)", "question": "暴力前兆「眼」的觀察線索？", "answer": "目露兇光、多疑或完全沒有眼神接觸。"},
+      {"id": 5, "category": "初評", "keyword": "CABD 定義", "question": "初評口訣中的 CABD 分別代表：_____、_____、_____、_____。", "answer": "認知(Cognition)、情緒(Affection)、行為(Behavior)、決定策略(Decide)"},
+      {"id": 6, "category": "初評", "keyword": "叫 (周邊與裝備)", "question": "初評口訣「叫」（周邊與裝備）中需盤點的必要物資？", "answer": "自我防護及必要的約束裝備。"},
+      {"id": 7, "category": "初評", "keyword": "D (Decide) 低風險", "question": "「低風險」患者在初評 D 中的特徵？", "answer": "情緒平穩且能遵循指示。"},
+      {"id": 8, "category": "次評", "keyword": "思 (急性精神)", "question": "次評口訣「居安思危」中的「思」強調評估 _____ 症狀。", "answer": "急性精神"},
+      {"id": 9, "category": "初評", "keyword": "叫 (團隊支援)", "question": "初評中，擬定團隊計畫屬於哪一個步驟？", "answer": "第一個「叫」（團隊支援）"},
+      {"id": 10, "category": "次評", "keyword": "戈 (危險物品)", "question": "次評口訣「戈」的檢查重點？", "answer": "檢查是否持有危險物品或有物質濫用情形。"},
+      {"id": 11, "category": "初評", "keyword": "現場管控", "question": "在現場處置中，疏散人群是為了達到什麼目的？", "answer": "管控現場"},
+      {"id": 12, "category": "次評", "keyword": "居 (環境評估)", "question": "次評口訣「居」（環境評估）的重點？", "answer": "評估居住環境是否有介入空間與安全撤離路線。"},
+      {"id": 13, "category": "暴力前兆", "keyword": "鼻 (生理呼吸)", "question": "暴力前兆「鼻」的生理觀察重點？", "answer": "患者呼吸明顯加快且難以安撫。"},
+      {"id": 14, "category": "次評", "keyword": "思 (精神症狀)", "question": "次評口訣「思」的重點？", "answer": "確認病患是否有急性精神症狀或怪異思想。"},
+      {"id": 15, "category": "次評", "keyword": "旦 (撤退準備)", "question": "次評口訣「旦」的準備工作？", "answer": "預先擬定狀況升溫時的緊急撤退與疏散計畫。"},
+      {"id": 16, "category": "暴力前兆", "keyword": "意 (歷史與意圖)", "question": "暴力前兆「意」的高危險情境？", "answer": "患者處於暴力曲線高原期，或過去有暴力意圖與歷史。"},
+      {"id": 17, "category": "初評", "keyword": "高張情緒", "question": "精神疾病評估中的「高張情緒」包含哪些表現？", "answer": "暴躁、恐懼、憤怒、大叫等危險警訊。"},
+      {"id": 18, "category": "次評", "keyword": "居 (居住環境)", "question": "執行精神疾病處置時，若發現撤離路線受阻，違反了次評口訣中哪一項？", "answer": "居（居住環境）"},
+      {"id": 19, "category": "初評", "keyword": "A (Affection) 情緒", "question": "初評 A (Affection) 的觀察重點？", "answer": "觀察是否出現「高張情緒」（如暴躁、恐懼、憤怒）。"},
+      {"id": 20, "category": "初評", "keyword": "叫 (周邊與裝備)", "question": "初評中，盤點约束裝備屬於哪一個步驟？", "answer": "第二個「叫」（周邊與裝備）"},
+      {"id": 21, "category": "暴力前兆", "keyword": "身 (肢體動作)", "question": "暴力前兆「身」的肢體動作？", "answer": "不能靜坐、來回踱步或出現攻擊準備姿勢。"},
+      {"id": 22, "category": "初評", "keyword": "使用時機", "question": "「叫叫CABD」口訣的使用時機？", "answer": "剛接觸患者時的初次評估。"},
+      {"id": 23, "category": "初評", "keyword": "D (Decide) 高風險", "question": "「高風險」患者在初評 D 中的特徵？", "answer": "情緒極度高張、行為混亂且無法有意義對談。"},
+      {"id": 24, "category": "次評", "keyword": "核心口訣", "question": "精神疾病次評（環境與病史評估）的兩組口訣為何？", "answer": "居安思危、診戈待旦"},
+      {"id": 25, "category": "暴力前兆", "keyword": "耳 (言語/幻聽)", "question": "評估暴力前兆時，「妄想性言語」屬於哪一個感官分類？", "answer": "耳"},
+      {"id": 26, "category": "初評", "keyword": "C (Cognition) 認知", "question": "若患者表現出被害妄想，在 CABD 中屬於哪一項評估？", "answer": "C (Cognition 認知)"},
+      {"id": 27, "category": "暴力前兆", "keyword": "核心口訣", "question": "觀察暴力發生前線索（生理與感官）的口訣為何？", "answer": "眼耳鼻舌身意"},
+      {"id": 28, "category": "次評", "keyword": "危 (直覺評估)", "question": "次評口訣「危」（直覺評估）的行動建議？", "answer": "若直覺感到危險，應相信直覺並切勿冒然行動。"},
+      {"id": 29, "category": "初評", "keyword": "B (Behavior) 行為", "question": "初評 B (Behavior) 的觀察重點？", "answer": "注意怪異或危險肢體動作（如握拳、來回踱步）。"},
+      {"id": 30, "category": "初評", "keyword": "情緒警訊", "question": "高張情緒中的「憤怒」或「大叫」，是評估中的 _____ 警訊。", "answer": "危險"},
+      {"id": 31, "category": "暴力前兆", "keyword": "耳 (言語/幻聽)", "question": "暴力前兆「耳」中，何種表現代表患者可能失去現實感？", "answer": "幻聽、自言自語或妄想性言語。"},
+      {"id": 32, "category": "初評", "keyword": "B (Behavior) 行為", "question": "患者突然出現威脅姿態或握拳，在 CABD 中屬於？", "answer": "B (Behavior 行為)"},
+      {"id": 33, "category": "次評", "keyword": "安 (人員安全)", "question": "次評口訣「安」的重點？", "answer": "確保自身及周遭人員的安全。"},
+      {"id": 34, "category": "初評", "keyword": "叫 (團隊支援)", "question": "初評口訣「叫」（團隊支援）的行動重點？", "answer": "通知衛政系統並等待警消支援。"},
+      {"id": 35, "category": "初評", "keyword": "D (Decide) 決定策略", "question": "初評 D (Decide and Defuse) 的目的？", "answer": "依據觀察評估風險等級並決定處理策略。"},
+      {"id": 36, "category": "暴力前兆", "keyword": "舌 (言語口音)", "question": "暴力前兆「舌」的語言特徵？", "answer": "音量變大、音調尖銳或出現敵意言詞。"},
+      {"id": 37, "category": "次評", "keyword": "旦 (撤退準備)", "question": "次評口訣中的「旦」強調必須預先擬定 _____ 。", "answer": "撤退與疏散計畫"},
+      {"id": 38, "category": "次評", "keyword": "診 (診斷病史)", "question": "「診戈待旦」中的「診」是為了確認患者的什麼歷史？", "answer": "過去的精神疾患診斷史"},
+      {"id": 39, "category": "初評", "keyword": "B (Behavior) 行為", "question": "初評口訣中的 B 是指 Behavior，具體評估內容包含？", "answer": "怪異或危險的肢體動作。"},
+      {"id": 40, "category": "暴力前兆", "keyword": "身 (肢體動作)", "question": "評估暴力前兆時，「來回踱步」屬於哪一個感官分類？", "answer": "身"},
+      {"id": 41, "category": "次評", "keyword": "戈 (危險物品)", "question": "危險物品（如刀械、不明液體）在次評口訣中稱為？", "answer": "戈"},
+      {"id": 42, "category": "次評", "keyword": "診 (診斷病史)", "question": "次評口訣「診」的評估內容？", "answer": "確認患者過去的精神疾患診斷史。"},
+      {"id": 43, "category": "初評", "keyword": "叫 (周邊與裝備)", "question": "初評口訣「叫」（周邊與裝備）中關於環境管控的行動？", "answer": "疏散現場周邊人群。"},
+      {"id": 44, "category": "暴力前兆", "keyword": "意 (歷史與意圖)", "question": "判斷暴力風險時，評估患者過去的「暴力歷史」屬於哪一項口訣？", "answer": "意"},
+      {"id": 45, "category": "暴力前兆", "keyword": "舌 (言語口音)", "question": "評估暴力前兆時，「音調尖銳」屬於哪一個感官分類？", "answer": "舌"},
+      {"id": 46, "category": "暴力前兆", "keyword": "眼 (視覺)", "question": "什麼是暴力前兆評估中「眼」代表的目露兇光表現？", "answer": "瞪視"},
+      {"id": 47, "category": "次評", "keyword": "戈 (物質濫用)", "question": "次評中，評估「物質濫用」的情形屬於哪一個口訣項目？", "answer": "戈"},
+      {"id": 48, "category": "初評", "keyword": "C (Cognition) 認知", "question": "初評時觀察患者是否「言語語無倫次」，是為了評估其 _____ 狀態。", "answer": "認知 (Cognition)"},
+      {"id": 49, "category": "初評", "keyword": "叫 (團隊支援)", "question": "初評口訣「叫」（團隊支援）中建議的團隊安全站位？", "answer": "L型站位"},
+      {"id": 50, "category": "初評", "keyword": "C (Cognition) 認知", "question": "初評時，若患者出現「定向感缺乏」，屬於 CABD 中的哪一項？", "answer": "C (Cognition 認知)"}
+    ];
+
+    /* ==========================================
+       應用程式狀態管理 (Application State)
+       ========================================== */
+    let currentFilter = 'all';
+    let filteredCards = [...flashcardsData];
+    let activeIndex = 0;
+    let isShuffled = false;
+    
+    // 進度儲存至 LocalStorage (以題目的 id 作為 Key)
+    let cardStates = {};
+    try {
+      const savedStates = localStorage.getItem('hpcpr_flashcard_states');
+      if (savedStates) cardStates = JSON.parse(savedStates);
+    } catch (e) {
+      console.error("無法載入進度:", e);
+    }
+
+    /* ==========================================
+       初始化設定 (Initialization)
+       ========================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateFilterTabs();
+      applyFilter();
+      
+      // 綁定鍵盤事件，簡報操作極度便利
+      document.addEventListener('keydown', (e) => {
+        // 如果一覽清單是打開的，就不要阻斷搜尋框的輸入
+        if (document.getElementById('reviewOverlay').classList.contains('active')) {
+          if (e.key === 'Escape') closeReviewList();
+          return;
+        }
+
+        if (e.key === ' ' || e.code === 'Space') {
+          e.preventDefault(); // 防止簡報網頁滾動
+          flipCard();
+        } else if (e.key === 'ArrowRight') {
+          nextCard();
+        } else if (e.key === 'ArrowLeft') {
+          prevCard();
+        } else if (e.key === 'Enter') {
+          // 快速標記已掌握
+          markCardState('learned');
+        }
+      });
+    });
+
+    /* ==========================================
+       卡片過濾與排序邏輯 (Filters & Sorting)
+       ========================================== */
+    function setFilter(filterType) {
+      currentFilter = filterType;
+      
+      // 更新 Tab 樣式
+      const tabs = document.querySelectorAll('#filterTabs .tab-btn');
+      tabs.forEach(tab => {
+        const isMatched = (filterType === 'all' && tab.innerText.includes('全部')) ||
+                          (filterType === '初評' && tab.innerText.includes('初評')) ||
+                          (filterType === '次評' && tab.innerText.includes('次評')) ||
+                          (filterType === '暴力前兆' && tab.innerText.includes('暴力前兆'));
+        if (isMatched) {
+          tab.classList.add('active');
+        } else {
+          tab.classList.remove('active');
+        }
+      });
+
+      applyFilter();
+    }
+
+    function updateFilterTabs() {
+      const allCount = flashcardsData.length;
+      const primaryCount = flashcardsData.filter(c => c.category === '初評').length;
+      const secondaryCount = flashcardsData.filter(c => c.category === '次評').length;
+      const tertiaryCount = flashcardsData.filter(c => c.category === '暴力前兆').length;
+
+      const tabs = document.getElementById('filterTabs').children;
+      tabs[0].innerText = `全部 (${allCount})`;
+      tabs[1].innerText = `初評 CABD (${primaryCount})`;
+      tabs[2].innerText = `次評 (${secondaryCount})`;
+      tabs[3].innerText = `暴力前兆 (${tertiaryCount})`;
+    }
+
+    function applyFilter() {
+      // 根據分類過濾
+      if (currentFilter === 'all') {
+        filteredCards = [...flashcardsData];
+      } else {
+        filteredCards = flashcardsData.filter(card => card.category === currentFilter);
+      }
+
+      // 如果當前是隨機狀態，則打亂
+      if (isShuffled) {
+        shuffleArray(filteredCards);
+      }
+
+      activeIndex = 0;
+      showCard();
+      updateProgress();
+    }
+
+    function toggleShuffle() {
+      isShuffled = !isShuffled;
+      const btn = document.getElementById('shuffleBtn');
+      if (isShuffled) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+      applyFilter();
+    }
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    /* ==========================================
+       卡片渲染與翻轉邏輯 (Card Animation & Rendering)
+       ========================================== */
+    function showCard() {
+      const cardEl = document.getElementById('flashcard');
+      // 切換卡片時，強制翻回正面
+      cardEl.classList.remove('flipped');
+
+      if (filteredCards.length === 0) {
+        document.getElementById('cardQuestion').innerText = "此類別無卡片";
+        document.getElementById('cardAnswer').innerText = "此類別無卡片";
+        document.getElementById('cardCategory').innerText = "無";
+        document.getElementById('cardKeyword').innerText = "-";
+        document.getElementById('cardIndex').innerText = "0 / 0";
+        document.getElementById('cardIndexBack').innerText = "0 / 0";
+        return;
+      }
+
+      const cardData = filteredCards[activeIndex];
+      
+      // 設定卡片正面
+      document.getElementById('cardQuestion').innerText = cardData.question;
+      document.getElementById('cardCategory').innerText = cardData.category + "評估";
+      
+      // 更改分類徽章樣式
+      const badgeFront = document.getElementById('cardCategory');
+      badgeFront.className = "card-badge";
+      if (cardData.category === '初評') badgeFront.classList.add('badge-primary');
+      else if (cardData.category === '次評') badgeFront.classList.add('badge-secondary');
+      else badgeFront.classList.add('badge-tertiary');
+
+      document.getElementById('cardKeyword').innerText = cardData.keyword;
+      document.getElementById('cardIndex').innerText = `${activeIndex + 1} / ${filteredCards.length}`;
+
+      // 設定卡片背面
+      document.getElementById('cardAnswer').innerText = cardData.answer;
+      document.getElementById('cardKeywordBack').innerText = cardData.keyword;
+      document.getElementById('cardIndexBack').innerText = `${activeIndex + 1} / ${filteredCards.length}`;
+
+      // 更新自評按鈕狀態
+      updateFeedbackButtons(cardData.id);
+    }
+
+    function flipCard() {
+      const cardEl = document.getElementById('flashcard');
+      cardEl.classList.toggle('flipped');
+    }
+
+    function nextCard() {
+      if (filteredCards.length === 0) return;
+      activeIndex = (activeIndex + 1) % filteredCards.length;
+      showCard();
+    }
+
+    function prevCard() {
+      if (filteredCards.length === 0) return;
+      activeIndex = (activeIndex - 1 + filteredCards.length) % filteredCards.length;
+      showCard();
+    }
+
+    /* ==========================================
+       狀態管理與統計 (State & Progress)
+       ========================================== */
+    function markCardState(state, event) {
+      if (event) event.stopPropagation(); // 阻止卡片翻面事件
+      
+      if (filteredCards.length === 0) return;
+      const currentCard = filteredCards[activeIndex];
+      
+      if (cardStates[currentCard.id] === state) {
+        // 如果重複點擊則取消標記
+        delete cardStates[currentCard.id];
+      } else {
+        cardStates[currentCard.id] = state;
+      }
+
+      saveProgress();
+      updateFeedbackButtons(currentCard.id);
+      updateProgress();
+    }
+
+    function updateFeedbackButtons(cardId) {
+      const state = cardStates[cardId];
+      const btnLearned = document.getElementById('btnLearned');
+      const btnReview = document.getElementById('btnReview');
+
+      btnLearned.classList.remove('marked');
+      btnReview.classList.remove('marked');
+
+      if (state === 'learned') {
+        btnLearned.classList.add('marked');
+      } else if (state === 'review') {
+        btnReview.classList.add('marked');
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('hpcpr_flashcard_states', JSON.stringify(cardStates));
+      } catch (e) {
+        console.error("無法存檔進度:", e);
+      }
+    }
+
+    function updateProgress() {
+      const total = flashcardsData.length;
+      let learned = 0;
+      
+      flashcardsData.forEach(card => {
+        if (cardStates[card.id] === 'learned') learned++;
+      });
+
+      document.getElementById('learnedCount').innerText = learned;
+      
+      if (filteredCards.length > 0) {
+        document.getElementById('progressText').innerText = `進度：卡片 ${activeIndex + 1} / ${filteredCards.length}`;
+        const pct = ((activeIndex + 1) / filteredCards.length) * 100;
+        document.getElementById('progressBar').style.width = `${pct}%`;
+      } else {
+        document.getElementById('progressText').innerText = `進度：0 / 0`;
+        document.getElementById('progressBar').style.width = `0%`;
+      }
+    }
+
+    function resetAllProgress() {
+      if (confirm('確定要清除所有掌握度與複習進度嗎？')) {
+        cardStates = {};
+        saveProgress();
+        if (filteredCards.length > 0) {
+          updateFeedbackButtons(filteredCards[activeIndex].id);
+        }
+        updateProgress();
+      }
+    }
+
+    /* ==========================================
+       一覽清單彈窗搜尋 (Review Overlay List)
+       ========================================== */
+    function openReviewList() {
+      document.getElementById('reviewOverlay').classList.add('active');
+      document.getElementById('searchInput').focus();
+      renderReviewList();
+    }
+
+    function closeReviewList() {
+      document.getElementById('reviewOverlay').classList.remove('active');
+    }
+
+    function renderReviewList(filterText = '') {
+      const listContainer = document.getElementById('gridList');
+      listContainer.innerHTML = '';
+      
+      const query = filterText.toLowerCase().trim();
+      
+      const results = flashcardsData.filter(card => {
+        return card.question.toLowerCase().includes(query) ||
+               card.answer.toLowerCase().includes(query) ||
+               card.keyword.toLowerCase().includes(query) ||
+               card.category.toLowerCase().includes(query);
+      });
+
+      if (results.length === 0) {
+        listContainer.innerHTML = '<div style="text-align:center; padding: 40px; color: var(--text-secondary);">沒有找到相符的卡片</div>';
+        return;
+      }
+
+      results.forEach(card => {
+        const item = document.createElement('div');
+        item.className = 'grid-item';
+        
+        let stateClass = '';
+        if (cardStates[card.id] === 'learned') stateClass = 'learned';
+        else if (cardStates[card.id] === 'review') stateClass = 'review';
+
+        item.innerHTML = `
+          <div class="grid-item-main">
+            <div class="grid-item-q">${card.id}. [${card.category}] (${card.keyword}) ${card.question}</div>
+            <div class="grid-item-a">解答：${card.answer}</div>
+          </div>
+          <div class="grid-item-meta">
+            ${stateClass ? `<div class="grid-item-state ${stateClass}"></div>` : ''}
+          </div>
+        `;
+        
+        item.onclick = () => {
+          // 找到該卡片在當前過濾清單中的位置
+          // 如果當前過濾類別不包含該卡片，則先切換成「全部」
+          const idx = filteredCards.findIndex(c => c.id === card.id);
+          if (idx !== -1) {
+            activeIndex = idx;
+          } else {
+            setFilter('all');
+            activeIndex = filteredCards.findIndex(c => c.id === card.id);
+          }
+          showCard();
+          closeReviewList();
+        };
+
+        listContainer.appendChild(item);
+      });
+    }
+
+    function handleSearch() {
+      const query = document.getElementById('searchInput').value;
+      renderReviewList(query);
+    }
+  </script>
+</body>
+</html>
